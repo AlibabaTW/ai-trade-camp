@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 外貿未來營｜AI重構國際站經營工作流｜2027.4.16-17 廣州</title>
+<meta name="description" content="兩天搭建企業專屬 AI 經營流水線。2027.4.16-17 中國·廣州。老闆要的增長系統，團隊要的提效解法。唯一一場，限額15名，價值88,000元，先到先得。">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#14100a; --gold:#d4af37; --gold-hi:#f5d77a; --gold-mid:#d8b25c;
+  --gold-deep:#a87c2e; --ink:#f2f2f2; --ink-dim:#cfcfcf; --cream:#f5e6c8; --gold-soft:#e6c878;
+  --card:#161616; --card2:#1c1408; --line:#3a2a12; --red:#e05a5a; --green:#5fb87a; --blue:#4a90d9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -5%, rgba(212,175,55,.10), transparent 60%),
+    linear-gradient(rgba(212,175,55,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,.03) 1px, transparent 1px);
+  background-size:auto,48px 48px,48px 48px;
+}
+.gold{color:var(--gold-hi)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{position:relative}
+
+/* ===== 頂部BAR ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,12,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,175,55,.25)}
+.topbar .in{max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;flex:none}
+.brand .ali{height:36px;width:228px;display:block}
+.topnav{display:flex;gap:8px;font-size:15px;flex:none}
+.topnav a{position:relative;color:var(--ink-dim);text-decoration:none;letter-spacing:2px;padding:6px 12px;border-radius:4px;transition:color .2s, background .2s, text-shadow .2s}
+.topnav a::after{content:"";position:absolute;left:50%;right:50%;bottom:2px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-hi),transparent);transition:left .25s, right .25s}
+.topnav a:hover{color:var(--gold-hi);background:rgba(212,175,55,.12);text-shadow:0 0 12px rgba(212,175,55,.7)}
+.topnav a:hover::after{left:8px;right:8px}
+.btn{display:inline-block;background:linear-gradient(135deg,#f0d080,#c8992e);color:#221600;font-weight:700;
+  padding:8px 22px;border-radius:3px;text-decoration:none;letter-spacing:1px;
+  box-shadow:0 0 18px rgba(212,175,55,.45);transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(212,175,55,.6)}
+.btn.lg{padding:14px 44px;font-size:19px}
+.btn.outline{background:transparent;color:var(--gold-hi);border:1px solid var(--gold);box-shadow:none}
+.btn.outline:hover{background:rgba(212,175,55,.12)}
+
+/* ===== HERO ===== */
+.hero{min-height:96vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  position:relative;overflow:hidden;padding:90px 20px 60px}
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(232,168,92,.16), transparent 45%),
+    radial-gradient(circle at 72% 70%, rgba(212,175,55,.12), transparent 40%);
+  pointer-events:none}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero h1{font-size:clamp(56px,11vw,120px);font-weight:900;letter-spacing:4px;line-height:1.05;
+  background:linear-gradient(180deg,#fff8e0 8%,#f7e7b0 28%,#d8b25c 55%,#8a5a1e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(212,175,55,.35));
+  animation:rise 1s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero .sub{margin-top:26px;font-size:clamp(16px,2.6vw,24px);letter-spacing:10px;color:var(--ink);
+  border-top:1px solid rgba(212,175,55,.4);border-bottom:1px solid rgba(212,175,55,.4);padding:12px 28px}
+.hero .meta{margin-top:34px;display:flex;gap:0;flex-wrap:wrap;justify-content:center}
+.hero .meta span{padding:10px 30px;font-size:18px;font-weight:600;letter-spacing:2px}
+.hero .meta .d{background:linear-gradient(135deg,#e8d3a0,#c8a24a);color:#241a06;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.hero .meta .p{background:#f5f5f5;color:#1a1a1a;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.hero .hl-group{margin-top:44px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.hero .hl{font-size:clamp(20px,2.8vw,30px);font-weight:700;color:var(--cream);letter-spacing:4px;
+  text-shadow:0 0 18px rgba(212,175,55,.25)}
+.hero .hl b{font-family:"PMingLiU","Noto Serif TC",serif;font-size:1.5em;color:var(--gold-hi);font-weight:900;margin:0 5px;vertical-align:-3px;
+  text-shadow:0 0 26px rgba(212,175,55,.5)}
+.hero .cta{margin-top:44px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.hero .scroll-tip{position:absolute;bottom:26px;color:rgba(212,175,55,.55);font-size:12px;letter-spacing:3px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ===== 通用段落標題 ===== */
+.sec-head{text-align:center;margin:70px 0 44px}
+.sec-head .zh{font-size:clamp(26px,4.4vw,40px);font-weight:900;letter-spacing:6px;color:var(--cream);
+  text-shadow:0 0 24px rgba(212,175,55,.35)}
+.sec-head .glow{width:180px;height:2px;margin:16px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 12px rgba(212,175,55,.7)}
+.sec-head .en{margin-top:10px;color:rgba(212,175,55,.5);letter-spacing:5px;font-size:12px}
+
+/* ===== 講師 ===== */
+.lecturer{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:stretch}
+.lecturer .photo{position:relative;border:1px solid var(--gold-deep);border-radius:6px;overflow:hidden;
+  box-shadow:0 0 40px rgba(212,175,55,.15);background:#0a0a0c;display:flex;align-items:center}
+.lecturer .photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.lecturer .photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 35%,transparent 55%,rgba(10,10,12,.55))}
+.lcard{background:rgba(22,22,22,.75);border:1px solid var(--gold-deep);border-radius:8px;padding:30px 32px;backdrop-filter:blur(4px)}
+.lcard h3{font-size:32px;font-weight:800}
+.lcard h3 span{color:var(--gold-soft);margin-left:8px}
+.lcard .title{margin-top:6px;color:var(--gold-hi);letter-spacing:3px;font-size:16px}
+.lcard ul{list-style:none;margin-top:20px}
+.lcard ul li{padding:7px 0;color:var(--ink-dim);font-size:15.5px;line-height:1.7;border-bottom:1px dashed rgba(212,175,55,.15)}
+.lcard ul li b{color:var(--gold-soft);font-weight:700}
+.honor{margin-top:22px}
+.honor .h{color:var(--gold-hi);letter-spacing:3px;font-weight:700;margin-bottom:10px;font-size:15px}
+.honor ul{list-style:none}
+.honor li{position:relative;padding:5px 0;color:var(--ink-dim);font-size:14.5px;line-height:1.6}
+
+/* ===== 五大獨家（DM 原圖＋HTML 標題列） ===== */
+.trend{margin-bottom:34px}
+.t-head{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,var(--card2),rgba(16,12,6,.85));
+  border:1px solid rgba(168,124,46,.75);border-radius:10px;padding:20px 28px;margin-bottom:12px;flex-wrap:wrap}
+.t-head .t-no{font-size:56px;font-weight:900;line-height:1;flex:none;
+  background:linear-gradient(180deg,#f7e7b0,#d8b25c 55%,#8a5a1e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(212,175,55,.25)}
+.t-head .t-txt{flex:1 1 320px;min-width:260px}
+.t-head .t-title{font-size:22px;font-weight:800;color:var(--cream);letter-spacing:1px;line-height:1.4}
+.t-head .t-sub{margin-top:8px;font-size:14.5px;color:var(--ink-dim);line-height:1.7}
+.t-head .t-ic{flex:none;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:flex;
+  align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 24px rgba(212,175,55,.45);background:rgba(10,10,12,.6)}
+.trend img{display:block;width:100%;height:auto;border:1px solid rgba(212,175,55,.35);border-radius:10px;
+  box-shadow:0 0 30px rgba(212,175,55,.12);background:#0a0a0c}
+
+/* ===== 課程表 ===== */
+.day{margin:50px 0 10px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.day .date{font-size:15px;background:linear-gradient(135deg,#e8d3a0,#c8a24a);color:#241a06;font-weight:800;padding:8px 20px;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.day .tag{border:1px solid var(--gold);color:var(--gold-hi);font-weight:800;padding:6px 16px;letter-spacing:2px;border-radius:3px}
+.day .theme{font-size:20px;font-weight:800;color:var(--cream);letter-spacing:3px}
+.timeline{margin-top:26px;border-left:2px solid rgba(212,175,55,.4);padding-left:30px}
+.tl-item{position:relative;margin-bottom:30px}
+.tl-item::before{content:"";position:absolute;left:-39px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 14px rgba(212,175,55,.8)}
+.tl-card{background:rgba(24,20,12,.8);border:1px solid rgba(168,124,46,.55);border-radius:8px;padding:24px 28px;transition:border-color .2s}
+.tl-card:hover{border-color:var(--gold)}
+.tl-time{font-family:Consolas,monospace;color:var(--gold-hi);font-size:15px;font-weight:700;letter-spacing:1px}
+.tl-title{font-size:20px;font-weight:800;margin-top:8px;color:var(--ink)}
+.tl-points{list-style:none;margin-top:12px}
+.tl-points li{position:relative;padding:5px 0 5px 18px;color:var(--ink-dim);font-size:14.5px;line-height:1.7}
+.tl-points li::before{content:"•";position:absolute;left:0;color:var(--gold-mid);font-size:16px}
+.tl-deliver{margin-top:14px;padding:12px 16px;background:rgba(212,175,55,.07);border-left:3px solid var(--gold);border-radius:0 6px 6px 0}
+.tl-deliver .lb{color:var(--gold-hi);font-size:13px;font-weight:700;letter-spacing:2px}
+.tl-deliver .items{margin-top:6px;font-size:14px;color:var(--cream);line-height:1.8}
+
+/* ===== 交付物 ===== */
+.takeaway{padding:18px 0 0}
+.takeaway .t-line{text-align:center;font-size:clamp(20px,2.8vw,30px);font-weight:700;color:#fff;
+  letter-spacing:4px;margin:8px 0}
+.takeaway .t-line .gold{color:var(--gold-hi);font-weight:900}
+
+/* ===== 五大價值 ===== */
+.big-five{display:grid;grid-template-columns:130px 1fr;gap:30px;align-items:stretch}
+.big-five .vword{writing-mode:vertical-rl;font-weight:900;font-size:40px;
+  letter-spacing:18px;color:var(--gold-hi);text-align:center;padding:24px 0;position:relative}
+.big-five .vword::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
+.big-five .vword span{display:inline-block;margin:0 0 0 -22px;padding-left:34px}
+.val-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.val{background:rgba(24,20,12,.8);border:1px solid rgba(168,124,46,.55);border-radius:8px;padding:22px 24px}
+.val .hd{display:flex;align-items:center;gap:14px}
+.val .no{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:30px;color:var(--gold-mid)}
+.val .nm{font-size:18px;font-weight:800;color:var(--cream)}
+.val .ds{margin-top:10px;font-size:14px;color:var(--ink-dim);line-height:1.75}
+
+/* ===== 好評 ===== */
+.fb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.fb{background:#f2f2f2;color:#1a1a1a;border-radius:10px;padding:20px 22px;font-size:14.5px;line-height:1.8;
+  box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.fb .q{color:#c8992e;font-size:30px;font-family:Georgia,serif;line-height:.6;display:block;margin-bottom:8px}
+.fb-wide{grid-column:1/-1}
+
+/* ===== 照片牆 ===== */
+.photos{border:1px solid rgba(168,124,46,.6);border-radius:12px;padding:12px;overflow:hidden;
+  box-shadow:0 0 30px rgba(212,175,55,.12);background:#0a0a0c}
+.photos img{width:100%;border-radius:6px;display:block}
+
+/* ===== 活動資訊 ===== */
+.info-list{max-width:760px;margin:0 auto}
+.info-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px dashed rgba(212,175,55,.18)}
+.info-item .lb{flex:none;background:linear-gradient(135deg,#ecd9b0,#d9c088);color:#3a2a12;font-weight:800;
+  padding:7px 16px;border-radius:4px;font-size:14.5px;letter-spacing:1px;min-width:110px;text-align:center}
+.info-item .ct{color:var(--ink);font-size:16px;line-height:1.8}
+.info-item .ct .big{font-size:30px;font-weight:900;color:var(--gold-hi)}
+.info-item .ct .pill{display:inline-block;background:rgba(212,175,55,.15);border:1px solid var(--gold);
+  color:var(--gold-hi);padding:3px 14px;border-radius:30px;font-size:13px;margin-left:10px}
+.info-item .ct .note{display:block;color:#8c8c8c;font-size:13px;margin-top:6px;line-height:1.7}
+
+/* ===== 頁尾 ===== */
+footer{margin-top:90px;border-top:1px solid rgba(212,175,55,.3);padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 110%,rgba(200,162,74,.18),transparent 60%)}
+.f-contact{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:50px;position:relative}
+.f-contact .lb{background:linear-gradient(135deg,#ecd9b0,#d9c088);color:#3a2a12;font-weight:800;padding:8px 18px;border-radius:4px;font-size:15px}
+.f-contact .ct{font-size:16px;color:var(--ink)}
+.f-end{display:flex;justify-content:center;gap:80px;flex-wrap:wrap;position:relative}
+.f-brand{text-align:center;display:flex;align-items:center;justify-content:center;min-height:120px}
+.f-copy{margin-top:60px;color:#5a5a5a;font-size:12px;letter-spacing:2px;position:relative}
+
+@media (max-width:820px){
+  .lecturer{grid-template-columns:1fr}
+  .big-five{grid-template-columns:1fr}
+  .big-five .vword{writing-mode:horizontal-tb;font-size:32px;letter-spacing:10px;padding:8px 0}
+  .big-five .vword::before{display:none}
+  .big-five .vword span{margin:0;padding:0}
+  .photos img{width:100%}
+  .f-end{gap:40px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <div class="brand">
+      <svg class="ali" viewBox="0 0 320 46" role="img" aria-label="Alibaba.com">
+        <text x="0" y="36" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#ff6a00">Alibaba<tspan fill="#f5f5f5">.com</tspan></text>
+      </svg>
+    </div>
+    <nav class="topnav">
+      <a href="#speaker">AI名師</a><a href="#content">獨家必學</a><a href="#agenda">課程內容</a>
+      <a href="#reviews">學員見證</a><a href="#info">活動資訊</a>
+    </nav>
+    <a class="btn" href="#info">限額 15名 · 請洽客戶經理</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="stars"></canvas>
+  <h1>AI 外貿未來營</h1>
+  <div class="sub">AI重構國際站經營工作流</div>
+  <div class="meta"><span class="d">2027.4.16-17</span><span class="p">中國·廣州</span></div>
+  <div class="hl-group">
+    <div class="hl">老闆要的<b>增長</b>系統 · 團隊要的<b>提效</b>解法</div>
+    <div class="hl">兩天搭建企業專屬 AI 經營流水線</div>
+    <div class="hl">回到企業直接落地跑通</div>
+  </div>
+  <div class="cta">
+    <a class="btn lg" href="#info">唯一一場 · 限額15名 · 價值 88,000元 · 先到先得</a>
+  </div>
+  <div class="scroll-tip">▼ 向下滑動探索</div>
+</section>
+
+<!-- 講師 -->
+<section id="speaker" class="wrap">
+  <div class="sec-head"><div class="zh">AI名師</div><div class="glow"></div><div class="en">SPEAKER</div></div>
+  <div class="lecturer">
+    <div class="photo"><img src="assets/lecturer.png" alt="講師 劉世奇 Bob"></div>
+    <div class="lcard">
+      <h3>劉世奇<span>Bob</span></h3>
+      <div class="title">AI+外貿實戰領航者</div>
+      <ul>
+        <li>實現單平台 <b>0-4000萬</b> 營收突破</li>
+        <li>團隊平均人效 <b>600W</b></li>
+        <li>深耕多平台服務貿易，孵化國內外 OPC、品牌及電商賣家</li>
+        <li>擅長 AI+組織管理、市場行銷、AI 選品、AI 業務、行銷診斷</li>
+        <li>三個月跑通企業經營與多崗位協同自動化工作流</li>
+        <li>AI 賦能全國 <b>50000+</b> 企業</li>
+      </ul>
+      <div class="honor">
+        <div class="h">授課經驗 &amp; 身分</div>
+        <ul>
+          <li>AWB 全球首批灰測商家</li>
+          <li>阿里巴巴 2025 明星講師</li>
+          <li>26 年閩汕首屆 OPC 創業大賽導師評審</li>
+          <li>連續四年阿里巴巴達人賽決賽評審</li>
+          <li>大學生創業大賽創業導師</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 五大獨家 -->
+<section id="content" class="wrap">
+  <div class="sec-head"><div class="zh">五大獨家AI趨勢</div><div class="glow"></div><div class="en">SIGNATURE CONTENT</div></div>
+
+  <div class="trend">
+    <div class="t-head">
+      <span class="t-no">01</span>
+      <div class="t-txt">
+        <div class="t-title">多崗位／行業場景化 - AI工作台現場直接搭</div>
+        <div class="t-sub">老闆團隊管理工作台、業務複盤工作台、財務報表工作台、新人工作台等</div>
+      </div>
+      <span class="t-ic">👥</span>
+    </div>
+    <img class="shot" src="assets/trend01_shot.png" alt="AI工作台看板示範：產品目錄與外貿裝櫃工作台">
+  </div>
+
+  <div class="trend">
+    <div class="t-head">
+      <span class="t-ic">🛒</span>
+      <div class="t-txt">
+        <div class="t-title">智能體全自動 - 選品流水線</div>
+        <div class="t-sub">多行業自動化選品，從市場分析到產品上架全自動化</div>
+      </div>
+      <span class="t-no">02</span>
+    </div>
+    <img class="shot" src="assets/trend02_flow.jpg" alt="選品智能體協同系統流程圖">
+  </div>
+
+  <div class="trend">
+    <div class="t-head">
+      <span class="t-no">03</span>
+      <div class="t-txt">
+        <div class="t-title">現場搭建自動化業務複盤系統 —— 三個月訂單轉化率翻倍</div>
+        <div class="t-sub">獨家公開讓業務轉化率 3 個月翻倍的內部核心複盤制度；自動抓取聊天記錄揪出丟單卡點，遺漏率歸零</div>
+      </div>
+      <span class="t-ic">📊</span>
+    </div>
+    <img class="shot" src="assets/trend03_shot.jpg" alt="macOS 專屬版 AI Agent 本地私有化部署看板">
+  </div>
+
+  <div class="trend">
+    <div class="t-head">
+      <span class="t-ic">🤝</span>
+      <div class="t-txt">
+        <div class="t-title">可落地的營銷策略能力快速提升 —— 客戶質量與規模 · 獲取精準客戶</div>
+        <div class="t-sub">現場剖析阿里國際站營銷底層邏輯；如何做到商機全國 TOP2、L3+ 買家占比 40%</div>
+      </div>
+      <span class="t-no">04</span>
+    </div>
+    <img class="shot" src="assets/trend04_shot.jpg" alt="數據概覽 DATA OVERVIEW 看板">
+  </div>
+
+  <div class="trend">
+    <div class="t-head">
+      <span class="t-no">05</span>
+      <div class="t-txt">
+        <div class="t-title">外貿企業 AI 組織重塑</div>
+        <div class="t-sub">獨家分享自用組織會議機制：選品會、運營與業務複盤，現場落地</div>
+      </div>
+      <span class="t-ic">🏛</span>
+    </div>
+    <img class="shot" src="assets/trend05_vs.jpg" alt="傳統模式 vs AI 模式對比與數位化資產庫">
+  </div>
+</section>
+
+<!-- 課程行程 -->
+<section id="agenda" class="wrap">
+  <div class="sec-head"><div class="zh">兩天完整課程行程</div><div class="glow"></div><div class="en">2-DAY AGENDA</div></div>
+
+  <div class="day"><span class="date">4月15日</span><span class="tag">DAY 1</span><span class="theme">「AI啟幕 · 戰略築基」</span></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">09:00~09:30</div>
+      <div class="tl-title">全員集結、簽到</div>
+    </div></div>
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">09:30~10:00</div>
+      <div class="tl-title">AI 集結 · 開營組隊</div>
+      <ul class="tl-points"><li>組建學習小組，發布班級長期共學機制</li></ul>
+    </div></div>
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">10:00~12:00（上半場）</div>
+      <div class="tl-title">戰略破局｜A2A 時代變革與企業 AI 轉型四階段解讀</div>
+      <ul class="tl-points">
+        <li>拆解團隊越做越累、零散用 AI 不出結果的底層根源</li>
+        <li>6 人團隊人效 666 萬組織演進實錄與算帳模型</li>
+        <li>國際站從關鍵詞時代邁向 A2A 自主貿易底層邏輯</li>
+        <li>外貿商家四大經營範式轉變，企業 AI 轉型完整演進路線</li>
+      </ul>
+      <div class="tl-deliver"><div class="lb">現場交付</div><div class="items">《外貿企業AI化成熟度自測表》《企業隱性損耗與人效測算模型》</div></div>
+    </div></div>
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">14:00~16:00（下半場）</div>
+      <div class="tl-title">組織資產｜多行業場景化 AI 工作台搭建</div>
+      <ul class="tl-points">
+        <li>解決銷冠流失帶走經驗、新人培養週期長等痛點</li>
+        <li>實操：業務知識蒸餾，聊天記錄沉澱為企業結構化知識庫</li>
+        <li>現場搭建工貿一體／純貿易／輕定製工廠三大類 AI 工作台</li>
+      </ul>
+      <div class="tl-deliver"><div class="lb">現場交付</div><div class="items">《企業專屬知識庫》《新人30天AI自動化培訓指南》《多行業崗位工作台合集》</div></div>
+    </div></div>
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">18:00~19:00</div>
+      <div class="tl-title">晚間實戰工作坊</div>
+      <ul class="tl-points">
+        <li>破解選品靠感覺、難出爆款、買家不精準的困境</li>
+        <li>完整智能選品作戰室全流程拆解；複刻 B 端高利潤爆品邏輯</li>
+        <li>品牌套圖方案；一人多店鋪多社媒、月產 300+SKU 輕量化營運方法</li>
+      </ul>
+      <div class="tl-deliver"><div class="lb">現場交付</div><div class="items">《智能體選品流水線完整自動化》《FABE品牌套圖個性化 Skill》《AI選品會流程》</div></div>
+    </div></div>
+  </div>
+
+  <div class="day"><span class="date">4月16日</span><span class="tag">DAY 2</span><span class="theme">「場景落地 · 自動化經營」</span></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">09:00~12:00</div>
+      <div class="tl-title">平台 AI 搜尋變革下全新行銷策略</div>
+      <ul class="tl-points"><li>拆解直通車燒錢無效、廣告模型斷崖跑偏等投放難題</li></ul>
+      <div class="tl-deliver"><div class="lb">現場交付</div><div class="items">《行銷策略與買家精準獲客》</div></div>
+    </div></div>
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">14:00~17:00</div>
+      <div class="tl-title">自動化業務複盤體系｜大客戶談判攻堅</div>
+      <ul class="tl-points">
+        <li>應對買家已讀不回、轉化率低迷、優質客戶流失、業務員動力不足</li>
+        <li>週／月度複盤閉環，實現 3 個月轉化率翻倍路徑</li>
+        <li>8 大類海外買家畫像，差異化溝通鉤子；Menu 階梯報價，12 種非價格破局談判變量</li>
+      </ul>
+      <div class="tl-deliver"><div class="lb">現場交付</div><div class="items">《自動化業務複盤表格系統模板》《8類買家畫像與Menu報價模板庫》</div></div>
+    </div></div>
+    <div class="tl-item"><div class="tl-card">
+      <div class="tl-time">17:00~18:00</div>
+      <div class="tl-title">學員店鋪診斷｜AI 組織進化 · 畢業典禮</div>
+      <ul class="tl-points">
+        <li>解決學完回去推不動、流程難落地、缺少 IT 團隊無法轉型難題</li>
+        <li>真實學員店鋪投屏現場會診，定位轉化卡點、投放斷層；出具診斷處方</li>
+        <li>AI-Native 企業轉型四步落地藍圖；配套團隊實訓、深度陪跑方案介紹</li>
+      </ul>
+      <div class="tl-deliver"><div class="lb">現場交付</div><div class="items">《外貿企業AI崗位重構與考核方案》</div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 九大交付物 -->
+<section id="deliver" class="wrap">
+  <div class="takeaway">
+    <div class="t-line">現場直接帶走<span class="gold">9</span>大高價值實戰交付物</div>
+    <div class="t-line">拿來即用，不需要從零摸索</div>
+  </div>
+</section>
+
+<!-- 五大核心價值 -->
+<section class="wrap">
+  <div class="sec-head"><div class="zh">老闆算帳！為什麼這堂課你必須來？</div><div class="glow"></div><div class="en">ROI</div></div>
+  <div class="big-five">
+    <div class="vword"><span>五大核心價值</span></div>
+    <div class="val-list">
+      <div class="val"><div class="hd"><span class="no">01</span><span class="nm">開拓選品思路</span></div><div class="ds">別人在猜爆款，讓你用 AI 把選品從直覺變成可自動化執行的方法。</div></div>
+      <div class="val"><div class="hd"><span class="no">02</span><span class="nm">獲取行銷經驗</span></div><div class="ds">講師 18 萬直通車實戰真金白銀沉澱的避坑經驗，幫團隊避開廣告誤區，少走半年業務彎路。</div></div>
+      <div class="val"><div class="hd"><span class="no">03</span><span class="nm">提效業務轉化</span></div><div class="ds">掌握客戶深度背調＋自動化複盤系統，成功激活一個沉睡大客戶，即可賺回十倍課程學費。</div></div>
+      <div class="val"><div class="hd"><span class="no">04</span><span class="nm">AI 賦能轉型</span></div><div class="ds">完整體系化方案，助力企業 3 個月完成團隊 AI 升級，整體人效實現翻倍提升。</div></div>
+      <div class="val"><div class="hd"><span class="no">05</span><span class="nm">降低試錯成本</span></div><div class="ds">招聘業務員試錯 3 個月，人力綜合虧損 3-5 萬；掌握 AI 帶教體系，新人 1 天完成考核上崗，極大降低團隊試錯成本。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 好評 -->
+<section id="reviews" class="wrap">
+  <div class="sec-head"><div class="zh">學員見證</div><div class="glow"></div><div class="en">TESTIMONIALS</div></div>
+  <div class="fb-grid">
+    <div class="fb"><span class="q">“</span>非常感谢老师昨天一天的分享，超值至少十倍，受益了，谢谢 🌹🌹🌹🌹</div>
+    <div class="fb"><span class="q">“</span>2，收获到了 IT 老师深夜帮我们安装的销售管理复盘系统</div>
+    <div class="fb"><span class="q">“</span>3，收获到了团队间及其他组员同学之间珍贵的友谊。非常感谢刘老师及他的团队，你们辛苦了，优秀始终如你们！棒棒的！👍👍👍</div>
+    <div class="fb"><span class="q">“</span>1. 学会运用AI做选品分析，借助AI快速调研市场、筛选潜力产品，提升选品判断效率。</div>
+    <div class="fb"><span class="q">“</span>一个落地：回去要想办法搭建属于自己的企业知识库，让自己可以高效接待询盘。希望老师可以分享一下在这方面的有效方法。感恩遇见，期待大家共同成长，有机会再次相见！</div>
+    <div class="fb fb-wide"><span class="q">“</span>感谢老师昨天的分享，课程一直延续到凌晨两三点，老师认真负责、耐心细致，辛苦了！</div>
+    <div class="fb fb-wide"><span class="q">“</span>转变工作思路，回去搭建自己的知识库，用 AI 高效完成选品、自动化处理、业务复盘，依靠工具提效，把学到的内容落地</div>
+    <div class="fb fb-wide"><span class="q">“</span>本次课程我的 5 个收获：1. 学会运用 AI 做选品分析，借助 AI 快速调研市场、筛选潜力产品，提升选品判断效率。2. 掌握 AI 自动化的用法，把重复业务工作交给 AI 处理，减少人工耗时。3. 学习 AI 复盘的思路，利用 AI 对业务数据做复盘总结，快速发现业务问题。4. 理解 AI 赋能外贸业务的底层逻辑，明白怎么把 AI 工具融入日常工作流程。5. 收获了团队之间珍贵的友谊，小组伙伴互帮互助，同组小姐姐热心分享经验，大家一起交流探讨，受益匪浅。</div>
+    <div class="fb fb-wide"><span class="q">“</span>1. 自己对电商的一个认知跟产品的定位，还有客户的画像——你自己想要怎样的客户很重要。2. 怎么可以运用 AI 的工作流来搭建、解决客户的一切需求问题跟卡点。3. 业务的复盘很重要，怎么运用 AI 来复盘。4. 运用 AI 来快速选品，对产品的一个定位。5. 运用 AI 怎么来做直通车的打法。<br>接下来 3 个落地行动：1. 回到公司运用 AI 选品，用 AI 来调研市场。2. 搭建 AI 自动化工作流程，把重复业务交给 AI。3. 让业务更好地运用 AI，可以把业绩提升。</div>
+  </div>
+</section>
+
+<!-- 照片牆 -->
+<section class="wrap">
+  <div class="sec-head"><div class="zh">往期互動</div><div class="glow"></div><div class="en">GALLERY</div></div>
+  <div class="photos"><img src="assets/photos.jpg" alt="往期課程現場互動照片"></div>
+</section>
+
+<!-- 活動資訊 -->
+<section id="info" class="wrap">
+  <div class="sec-head"><div class="zh">活動資訊</div><div class="glow"></div><div class="en">EVENT INFO</div></div>
+  <div class="info-list">
+    <div class="info-item"><div class="lb">門票價格</div>
+      <div class="ct"><span class="big">價值 88,000 元 NTD/人</span><span class="pill">限量 15 名 · 先到先得</span>
+        <span class="note">（含課程費用、活動物料、3 晚住宿費用、課程期間餐飲。）</span>
+      </div>
+    </div>
+    <div class="info-item"><div class="lb">活動時間</div><div class="ct">4 月 15 日 - 16 日 09:00~19:00</div></div>
+    <div class="info-item"><div class="lb">會議酒店</div>
+      <div class="ct">廣州天河智慧城希爾頓歡朋酒店<span class="note">（廣東省廣州市天河區華觀路 1731 號）</span></div>
+    </div>
+    <div class="info-item"><div class="lb">往返推薦</div>
+      <div class="ct">就近機場 — 廣州白雲國際機場<br>就近高鐵站 — 廣州東站</div>
+    </div>
+    <div class="info-item"><div class="lb">住宿安排</div>
+      <div class="ct">4 月 14 日 ~ 4 月 16 日（3 晚），商務房</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:44px"><a class="btn lg" href="#info">唯一一場 · 限額 15 名 · 價值 88,000 元 · 先到先得！</a></div>
+</section>
+
+<footer>
+  <div class="f-end">
+    <div class="f-brand" style="justify-content:center;width:100%">
+      <svg class="ali" viewBox="0 0 320 46" role="img" aria-label="Alibaba.com" style="width:300px;height:44px">
+        <text x="0" y="36" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#ff6a00">Alibaba<tspan fill="#f5f5f5">.com</tspan></text>
+      </svg>
+    </div>
+  </div>
+  <div class="f-copy">AI 外貿未來營 · AI重構國際站經營工作流 · 2027.4.16-17 中國·廣州</div>
+</footer>
+
+<script>
+/* 星空粒子 */
+(function(){
+  var c = document.getElementById('stars'), ctx = c.getContext('2d'), st = [], W, H;
+  function rs(){ W = c.width = c.offsetWidth; H = c.height = c.offsetHeight;
+    st = []; for (var i=0;i<Math.min(160, W/8);i++) st.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.6+.3, a:Math.random(), s:Math.random()*.02+.005});}
+  rs(); window.addEventListener('resize', rs);
+  (function tick(){ ctx.clearRect(0,0,W,H);
+    for (var i=0;i<st.length;i++){ var p = st[i]; p.a += p.s; var al = .3 + Math.abs(Math.sin(p.a))*.7;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(212,175,55,'+al.toFixed(2)+')'; ctx.fill(); }
+    requestAnimationFrame(tick); })();
+})();
+</script>
+</body>
+</html>
